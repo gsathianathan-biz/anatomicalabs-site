@@ -272,6 +272,7 @@ label.f{display:grid;gap:6px;font-size:13px;color:var(--mute)}
     </div>
     <!-- Order enquiry form (shown inside the same sheet) -->
     <form class="form" id="orderForm" hidden novalidate>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <h2>Request this model</h2>
       <p class="sub" id="ofSub"></p>
       <div class="fields">
@@ -304,6 +305,7 @@ label.f{display:grid;gap:6px;font-size:13px;color:var(--mute)}
   <div class="sheet narrow">
     <button class="close" data-close aria-label="Close">×</button>
     <form class="form" id="customForm" novalidate>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <h2 id="cmTitle">Request a custom 3D model</h2>
       <p class="sub">Tell us what you need. The Anatomica Labs team replies with a quote and timeline within 2 business days.</p>
       <div class="fields">
@@ -397,12 +399,13 @@ const SPECS = m => [
 ];
 
 /* =====================================================================
-   2. FORM ENDPOINTS: replace null with your form handler URL
-   (e.g. Formspree, a Netlify function or your own API). With null,
-   forms validate and show the success state but send nothing.
+   2. FORM ENDPOINTS: enquiries are emailed via FormSubmit (formsubmit.co).
+   To change the inbox, change FORM_INBOX. Set an endpoint to null to
+   disable sending for that form.
    ===================================================================== */
-const ORDER_ENDPOINT = null;   // e.g. 'https://formspree.io/f/xxxxxxx'
-const CUSTOM_ENDPOINT = null;  // e.g. 'https://formspree.io/f/yyyyyyy'
+const FORM_INBOX = 'gan.sathianathan@gmail.com';
+const ORDER_ENDPOINT = 'https://formsubmit.co/ajax/' + FORM_INBOX;
+const CUSTOM_ENDPOINT = 'https://formsubmit.co/ajax/' + FORM_INBOX;
 
 const $ = s => document.querySelector(s);
 const aud = n => '$' + n.toLocaleString('en-AU');
@@ -728,12 +731,31 @@ async function submitForm(form, endpoint, errEl) {
   errEl.textContent = '';
   const bad = [...form.querySelectorAll('[required]')].find(i => !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)));
   if (bad) { errEl.textContent = 'Please complete the highlighted field.'; bad.focus(); return; }
+  if (form.querySelector('[name=_honey]')?.value) { form.classList.add('sent'); return; }
   if (endpoint) {
-    try { const r = await fetch(endpoint, {method: 'POST', body: new FormData(form), headers: {Accept: 'application/json'}}); if (!r.ok) throw new Error(r.status); }
-    catch (err) { errEl.textContent = 'Something went wrong sending your request. Please try again.'; return; }
+    const isOrder = form.id === 'orderForm';
+    const subject = isOrder ? 'New order request: ' + (form.model?.value || 'model') : 'New custom model request';
+    const files = form.querySelector('input[type=file]');
+    if (files && files.files.length) {
+      /* Attachments need a standard (non-AJAX) post; FormSubmit redirects back afterwards. */
+      const add = (n, v) => { let i = form.querySelector('[name="' + n + '"]'); if (!i) { i = document.createElement('input'); i.type = 'hidden'; i.name = n; form.appendChild(i); } i.value = v; };
+      add('_subject', subject); add('_template', 'table'); add('_captcha', 'false');
+      add('_next', location.origin + location.pathname + '?sent=1#custom');
+      form.action = endpoint.replace('/ajax/', '/'); form.method = 'POST'; form.enctype = 'multipart/form-data';
+      HTMLFormElement.prototype.submit.call(form); return;
+    }
+    const fd = new FormData(form);
+    fd.delete('files'); fd.delete('_honey');
+    fd.append('_subject', subject); fd.append('_template', 'table'); fd.append('_captcha', 'false');
+    try {
+      const r = await fetch(endpoint, {method: 'POST', body: fd, headers: {Accept: 'application/json'}});
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status);
+    } catch (err) { errEl.textContent = 'Something went wrong sending your request. Please email us or try again.'; return; }
   }
   form.classList.add('sent');
 }
+if (new URLSearchParams(location.search).get('sent') === '1') { const f = $('#customForm'); f.classList.add('sent'); openModal($('#customModal')); history.replaceState(null, '', location.pathname + '#custom'); }
 $('#orderForm').addEventListener('submit', e => { e.preventDefault(); submitForm(e.target, ORDER_ENDPOINT, $('#ofErr')); });
 $('#customForm').addEventListener('submit', e => { e.preventDefault(); submitForm(e.target, CUSTOM_ENDPOINT, $('#cfErr')); });
 
