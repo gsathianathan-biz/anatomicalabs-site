@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatomica Labs | 3D anatomical models for clinics</title>
+<meta name="description" content="Anatomica Labs makes desk-ready 3D anatomical models that help doctors show patients what's happening inside. Patient communication, education and procedural training models, designed in Australia.">
+<link rel="canonical" href="https://www.anatomicalabs.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20x%3D%228%22%20y%3D%222%22%20width%3D%228%22%20height%3D%225%22%20rx%3D%222.2%22%20fill%3D%22%231D1D1F%22/%3E%3Crect%20x%3D%228%22%20y%3D%229.5%22%20width%3D%228%22%20height%3D%225%22%20rx%3D%222.2%22%20fill%3D%22%231F3A8A%22/%3E%3Crect%20x%3D%228%22%20y%3D%2217%22%20width%3D%228%22%20height%3D%225%22%20rx%3D%222.2%22%20fill%3D%22%231D1D1F%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F5F5F7">
+<!-- Share previews (LinkedIn, Facebook, WhatsApp, iMessage). Swap og-image for a 1200x630 banner when you have one. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anatomica Labs">
+<meta property="og:title" content="Anatomica Labs | Anatomy, made clear.">
+<meta property="og:description" content="Desk-ready 3D anatomical models that show patients what's happening inside, in thirty seconds.">
+<meta property="og:url" content="https://www.anatomicalabs.com/">
+<meta property="og:image" content="https://www.anatomicalabs.com/renders/lumbar.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* VOICE: calm, clinical, premium: an Apple product page for anatomy
+   IDEA: a gallery of objects on a white plinth under soft studio light
+   PICTURE: a live, slowly turning 3D spine in the hero; real 3D renders on every card
+   COLOUR and TYPE: #F5F5F7 ground, #FFFFFF cards, #1D1D1F ink, clinical navy #1F3A8A actions and text links; SF Pro / system stack
+   LAYOUT: sticky glass nav, centred hero, filterable 3-column grid, full-bleed custom banner, modal detail view */
+:root{color-scheme:light;--bg:#FFFFFF;--bar:#F5F5F7;--card:#FFFFFF;--ink:#1D1D1F;--mute:#6E6E73;--line:#D2D2D7;--acc:#1F3A8A;--acc-h:#172C6B;--acc-ink:#FFFFFF;--link:#1F3A8A;--radius:22px;--shadow:0 1px 3px rgba(0,0,0,.06),0 10px 36px rgba(0,0,0,.08)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.015em;margin:0;text-wrap:balance}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid rgba(31,58,138,.6);outline-offset:2px;border-radius:8px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:rgba(245,245,247,.92);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.06)}
+.nav-in{max-width:1080px;margin:0 auto;height:52px;padding:0 22px;display:flex;align-items:center;gap:28px}
+.brand{font-weight:600;font-size:19px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.brand svg{width:22px;height:22px}
+.nav-links{display:flex;gap:24px;margin-left:auto;font-size:13px}
+.nav-links a{color:var(--ink);opacity:.8}.nav-links a:hover{opacity:1;text-decoration:none}
+@media(max-width:600px){.nav-links a:not(.keep){display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 22px;border-radius:980px;border:0;cursor:pointer;font-size:17px;font-weight:400;transition:background .2s,transform .2s}
+.btn-primary{background:var(--acc);color:var(--acc-ink);font-weight:500}.btn-primary:hover{background:var(--acc-h);text-decoration:none}
+.btn-ghost{background:transparent;color:var(--link)}.btn-ghost:hover{text-decoration:underline}
+.btn-sm{min-height:36px;padding:0 16px;font-size:14px}
+.btn:active{transform:scale(.98)}
+
+/* hero */
+.hero{text-align:center;padding:72px 22px 0;max-width:1080px;margin:0 auto}
+.hero h1{font-size:clamp(40px,6.4vw,80px);line-height:1.05;font-weight:600}
+.hero p{font-size:clamp(19px,2.2vw,24px);color:var(--mute);max-width:640px;margin:18px auto 28px;line-height:1.35}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero-stage{position:relative;height:min(56vh,560px);min-height:340px;margin:28px auto 0;max-width:1080px}
+.hero-stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.hero-note{font-size:12px;color:var(--mute);margin:4px 0 0}
+
+/* sections */
+.band{padding:clamp(56px,8vw,110px) 22px}
+.wrap{max-width:1080px;margin:0 auto}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 24px;margin-bottom:28px}
+.sec-head h2{font-size:clamp(32px,4.4vw,48px);line-height:1.08;font-weight:600}
+.sec-head p{color:var(--mute);margin:8px 0 0;max-width:520px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:36px;padding:0 16px;border-radius:980px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* grid + cards */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);outline:1px solid rgba(0,0,0,.04);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;border:0;padding:0;text-align:left;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 4px 12px rgba(0,0,0,.06),0 24px 60px rgba(0,0,0,.10)}
+.studio{background:radial-gradient(circle at center,#FFFFFF 0%,#EAEAEF 100%);position:relative;isolation:isolate}
+.studio::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.15;background-image:radial-gradient(circle,#1D1D1F 1px,transparent 1.3px);background-size:16px 16px;background-position:center}
+.thumb{aspect-ratio:4/3;display:grid;place-items:center}
+.thumb img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .thumb img{transform:scale(1.04)}
+.thumb .ph{width:46%;opacity:.25}
+.badge{position:absolute;left:14px;top:14px;font-size:12px;font-weight:500;padding:4px 10px;border-radius:980px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);color:var(--ink)}
+.card-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card-body h3{font-size:21px;font-weight:600;line-height:1.2}
+.card-body .tag{color:var(--mute);font-size:15px;line-height:1.4}
+.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:14px;gap:12px}
+.price{font-size:17px;font-weight:600;white-space:nowrap}
+.price small{font-weight:400;color:var(--mute);font-size:13px}
+.more{color:var(--link);font-size:15px;white-space:nowrap}
+.sample{font-size:12px;color:var(--mute);margin:18px 0 0}
+
+/* how it helps */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:800px){.trio{grid-template-columns:minmax(0,1fr)}}
+.trio div{background:var(--card);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+.trio h3{font-size:21px;margin-bottom:6px}.trio p{margin:0;color:var(--mute);font-size:15px}
+
+/* custom banner */
+.custom{background:#FFFFFF;color:var(--ink);box-shadow:var(--shadow);border-radius:28px;padding:clamp(36px,6vw,72px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center;overflow:hidden;position:relative}
+@media(max-width:800px){.custom{grid-template-columns:minmax(0,1fr)}}
+.custom h2{font-size:clamp(32px,4.4vw,48px);line-height:1.08}
+.custom p{color:var(--mute);font-size:19px;margin:14px 0 26px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:start;background:var(--bar);border-radius:16px;padding:16px}
+.steps b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-weight:600}
+.steps span{color:var(--mute);font-size:15px}.steps strong{display:block;color:var(--ink);font-weight:600;font-size:16px}
+
+footer{padding:40px 22px 56px;color:var(--mute);font-size:12px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.42);backdrop-filter:blur(6px)}
+.modal.open{display:flex}
+.sheet{background:var(--card);border-radius:28px;width:min(1080px,100%);max-height:calc(100vh - 40px);overflow:auto;position:relative;box-shadow:0 30px 90px rgba(0,0,0,.25);animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+.sheet.narrow{width:min(620px,100%)}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.close{position:absolute;top:14px;right:14px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.06);cursor:pointer;font-size:22px;line-height:1}
+.close:hover{background:rgba(0,0,0,.1)}
+.detail{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+@media(max-width:860px){.detail{grid-template-columns:minmax(0,1fr)}}
+.viewport{min-height:460px;border-radius:28px 0 0 28px;overflow:hidden}
+@media(max-width:860px){.viewport{border-radius:28px 28px 0 0;min-height:360px}}
+.viewport canvas{position:absolute;inset:0;width:100%!important;height:100%!important;cursor:grab;touch-action:none}
+.viewport canvas:active{cursor:grabbing}
+.vp-tools{position:absolute;left:16px;bottom:16px;display:flex;gap:8px;flex-wrap:wrap}
+.vp-tools button{min-height:36px;padding:0 14px;border-radius:980px;border:0;background:rgba(255,255,255,.9);box-shadow:0 1px 4px rgba(0,0,0,.08);cursor:pointer;font-size:13px}
+.vp-tools button[aria-pressed=true]{background:var(--ink);color:#fff}
+.vp-hint{position:absolute;right:16px;bottom:22px;font-size:12px;color:var(--mute);pointer-events:none}
+.vp-loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px}
+.info{padding:40px 36px 36px}
+.info .cat{color:var(--mute);font-size:14px;margin:0 0 6px}
+.info h2{font-size:clamp(28px,3.4vw,38px);line-height:1.1;font-weight:600}
+.info .lead{color:var(--mute);margin:10px 0 18px}
+.info .big-price{font-size:24px;font-weight:600;margin:0 0 18px}
+.specs{border-top:1px solid var(--line);margin:0 0 22px;padding:0}
+.specs div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.specs dt{color:var(--mute)}.specs dd{margin:0;text-align:right}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* forms */
+.form{padding:40px 36px 36px}
+.form h2{font-size:30px;font-weight:600;line-height:1.1;margin-bottom:6px}
+.form .sub{color:var(--mute);margin:0 0 22px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:560px){.fields{grid-template-columns:minmax(0,1fr)}}
+.full{grid-column:1/-1}
+label.f{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+.f input,.f select,.f textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:16px;color:var(--ink)}
+.f textarea{min-height:110px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 4px rgba(31,58,138,.2)}
+.form .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.form .fine{font-size:12px;color:var(--mute);margin:0;max-width:330px}
+.done{display:none;text-align:center;padding:30px 10px 10px}
+.done svg{width:56px;height:56px}
+.done h3{font-size:26px;margin:12px 0 6px}.done p{color:var(--mute);margin:0 0 18px}
+.form.sent .fields,.form.sent .row,.form.sent .sub{display:none}.form.sent .done{display:block}
+.err{color:#D70015;font-size:13px;min-height:1.2em;margin:8px 0 0}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.card,.sheet{transition:none;animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="Anatomica Labs home">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="2" width="8" height="5" rx="2.2" fill="#1D1D1F"/><rect x="8" y="9.5" width="8" height="5" rx="2.2" fill="#1F3A8A"/><rect x="8" y="17" width="8" height="5" rx="2.2" fill="#1D1D1F"/></svg>
+      Anatomica Labs
+    </a>
+    <div class="nav-links">
+      <a href="#catalog" class="keep">Models</a>
+      <a href="#why">Why models</a>
+      <a href="#custom">Custom</a>
+      <a href="#contact" class="keep">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+  <section class="hero">
+    <h1>Anatomy, made clear.</h1>
+    <p>Desk-ready 3D models that show patients what's happening inside, in thirty seconds. Designed in Australia with clinicians.</p>
+    <div class="hero-cta">
+      <button class="btn btn-primary" data-open-custom>Request Custom 3D Model</button>
+      <a class="btn btn-ghost" href="#catalog">Browse the catalogue ›</a>
+    </div>
+    <div class="hero-stage" id="heroStage" aria-label="3D lumbar spine model"><img id="heroImg" src="renders/lumbar.png" alt="Lumbar Spine Consult Model on its stand" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .6s"></div>
+    <p class="hero-note">Lumbar Spine Consult Model. Healthy disc above, herniated disc below.</p>
+  </section>
+
+  <section class="band" id="catalog">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <h2>The catalogue.</h2>
+          <p>Twelve models for patient conversations, teaching and hands-on practice. Tap any model to turn it in 3D.</p>
+        </div>
+        <div class="chips" role="group" aria-label="Filter by category" id="chips"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="sample">Sample catalogue and prices in AUD, including GST. Final pricing is confirmed on quote.</p>
+    </div>
+  </section>
+
+  <section class="band" id="why" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><h2>Built for the consult room.</h2></div></div>
+      <div class="trio">
+        <div class="reveal"><h3>One piece. Nothing loose.</h3><p>Each model stands on a weighted base and turns in the hand. No small parts to lose between appointments.</p></div>
+        <div class="reveal"><h3>Normal next to diseased.</h3><p>Healthy anatomy beside the condition, so the patient sees the difference at a glance.</p></div>
+        <div class="reveal"><h3>A take-home explainer.</h3><p>A QR code on every base opens a plain-language explainer in English, Filipino or Cebuano.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="custom" style="padding-top:0">
+    <div class="wrap">
+      <div class="custom reveal">
+        <div>
+          <h2>Need something specific?</h2>
+          <p>From a rare pathology to a branded demo set for your sales team, we model it, print it and finish it for you.</p>
+          <button class="btn btn-primary" data-open-custom>Request Custom 3D Model</button>
+        </div>
+        <ol class="steps">
+          <li><b>1</b><div><strong>Tell us the brief</strong><span>Anatomy, condition, audience and quantity. Attach scans or sketches if you have them.</span></div></li>
+          <li><b>2</b><div><strong>Approve a 3D preview</strong><span>We send an interactive render within 5 business days for you and your clinicians to review.</span></div></li>
+          <li><b>3</b><div><strong>Printed, finished, delivered</strong><span>Single units or production runs, with a QR explainer on every base.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <!-- CONTACT: create this mailbox with your domain provider (or change the address) before going live. -->
+  <div class="wrap">
+    <span>© 2026 Anatomica Labs · anatomicalabs.com · Designed in Australia.</span>
+    <span>Contact: <a href="mailto:hello@anatomicalabs.com">hello@anatomicalabs.com</a></span>
+    <span>For education and patient communication. Not for diagnosis or treatment planning.</span>
+  </div>
+</footer>
+
+<!-- ===== Product detail modal ===== -->
+<div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+  <div class="sheet">
+    <button class="close" data-close aria-label="Close">×</button>
+    <div class="detail" id="detailView">
+      <div class="viewport studio" id="viewport">
+        <div class="vp-loading" id="vpLoading">Loading model…</div>
+        <div class="vp-tools" role="group" aria-label="Viewer controls">
+          <button id="vpSpin" aria-pressed="true">Auto-rotate</button>
+          <button id="vpReset" aria-pressed="false">Reset view</button>
+        </div>
+        <div class="vp-hint">Drag to rotate · Scroll to zoom</div>
+      </div>
+      <div class="info">
+        <p class="cat" id="pmCat"></p>
+        <h2 id="pmTitle"></h2>
+        <p class="lead" id="pmLead"></p>
+        <p class="big-price" id="pmPrice"></p>
+        <dl class="specs" id="pmSpecs"></dl>
+        <div class="actions">
+          <button class="btn btn-primary" id="pmBuy">Request / Buy Model</button>
+          <!-- STRIPE: each model's `stripe` field (in the MODELS array below) becomes this link's href.
+               Create a Payment Link in Stripe Dashboard → Payment Links, then paste it into MODELS. -->
+          <a class="btn btn-ghost" id="pmStripe" href="#" target="_blank" rel="noopener" hidden>Buy now with card ›</a>
+        </div>
+      </div>
+    </div>
+    <!-- Order enquiry form (shown inside the same sheet) -->
+    <form class="form" id="orderForm" hidden novalidate>
+      <h2>Request this model</h2>
+      <p class="sub" id="ofSub"></p>
+      <div class="fields">
+        <label class="f">Full name<input name="name" autocomplete="name" required></label>
+        <label class="f">Email<input name="email" type="email" autocomplete="email" required></label>
+        <label class="f">Clinic or organisation<input name="org" autocomplete="organization"></label>
+        <label class="f">Country<select name="country"><option>Australia</option><option>Philippines</option><option>Singapore</option><option>Malaysia</option><option>New Zealand</option><option>Other</option></select></label>
+        <label class="f">Quantity<input name="qty" type="number" min="1" value="1" inputmode="numeric"></label>
+        <label class="f">Edition<select name="edition"><option>Standard</option><option>Specialist (multi-colour)</option><option>Branded demo set</option></select></label>
+        <label class="f full">Notes<textarea name="notes" placeholder="Delivery timing, branding, languages for the QR explainer…"></textarea></label>
+        <input type="hidden" name="model">
+      </div>
+      <p class="err" id="ofErr" role="alert"></p>
+      <div class="row">
+        <button type="button" class="btn btn-ghost" id="ofBack">‹ Back to model</button>
+        <button type="submit" class="btn btn-primary">Send request</button>
+      </div>
+      <div class="done" aria-live="polite">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#1F3A8A"/><path d="M17 29l7 7 15-16" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Request received.</h3>
+        <p>This preview does not send anything yet. Connect the form endpoint in the code to start receiving requests.</p>
+        <button type="button" class="btn btn-primary" data-close>Done</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== Custom model modal ===== -->
+<div class="modal" id="customModal" role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+  <div class="sheet narrow">
+    <button class="close" data-close aria-label="Close">×</button>
+    <form class="form" id="customForm" novalidate>
+      <h2 id="cmTitle">Request a custom 3D model</h2>
+      <p class="sub">Tell us what you need. The Anatomica Labs team replies with a quote and timeline within 2 business days.</p>
+      <div class="fields">
+        <label class="f">Full name<input name="name" autocomplete="name" required></label>
+        <label class="f">Email<input name="email" type="email" autocomplete="email" required></label>
+        <label class="f">Role<select name="role"><option>GP / family medicine</option><option>Specialist or surgeon</option><option>Physio / allied health</option><option>Medical school or hospital</option><option>Device company</option><option>Other</option></select></label>
+        <label class="f">Use<select name="use"><option>Patient communication</option><option>Medical education</option><option>Procedural training</option><option>Sales demonstration</option></select></label>
+        <label class="f">Quantity<select name="qty"><option>1–5</option><option>6–20</option><option>21–100</option><option>100+</option></select></label>
+        <label class="f">Budget (AUD)<select name="budget"><option>Under $500</option><option>$500–$2,000</option><option>$2,000–$10,000</option><option>$10,000+</option></select></label>
+        <label class="f full">What should the model show?<textarea name="brief" required placeholder="e.g. L5–S1 spondylolisthesis next to a healthy level, for patient consults"></textarea></label>
+        <label class="f full">Reference files (optional)<input name="files" type="file" multiple accept=".stl,.obj,.glb,.gltf,.step,.stp,.pdf,.jpg,.jpeg,.png"></label>
+      </div>
+      <p class="err" id="cfErr" role="alert"></p>
+      <div class="row">
+        <p class="fine">Please don't upload identifiable patient scans here. We'll send a secure link if you need to share imaging.</p>
+        <button type="submit" class="btn btn-primary">Send brief</button>
+      </div>
+      <div class="done" aria-live="polite">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#1F3A8A"/><path d="M17 29l7 7 15-16" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Brief received.</h3>
+        <p>This preview does not send anything yet. Connect the form endpoint in the code to start receiving briefs.</p>
+        <button type="button" class="btn btn-primary" data-close>Done</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Three.js r128 (UMD) + loaders. GLTFLoader is used when a model has a `glb` path set. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+{
+/* =====================================================================
+   1. CATALOGUE DATA: edit names, prices and specs here.
+   ---------------------------------------------------------------------
+   thumb:  card image (transparent PNG works best over the studio gradient).
+   glb:    path or URL to the real 3D model shown in the viewer, e.g. 'models/lumbar.glb'
+           (this preview uses 'models/<id>.json', base64-wrapped .glb, because its host can't serve .glb).
+           Set to null to fall back to the built-in procedural placeholder.
+           (Draco-compressed files also need THREE.DRACOLoader.)
+   stripe: your Stripe Payment Link, e.g. 'https://buy.stripe.com/abc123'.
+           Leave null to hide the "Buy now" button for that model.
+   ===================================================================== */
+const MODELS = [
+  {id:'lumbar',   name:'Lumbar Spine Consult Model', cat:'Patient communication', tag:'Healthy above. Herniated below.', price:189,
+   lead:'Three vertebrae on a weighted base. The upper disc is healthy; the lower disc herniates onto the nerve root, the moment that explains sciatica.',
+   polys:'412,000', size:'96 × 109 × 145 mm', thumb:'renders/lumbar.png', glb:'models/lumbar.json', stripe:null},
+  {id:'tile',     name:'Lumbar Disc Consult Tile', cat:'Patient communication', tag:'Swap the disc. See the nerve.', price:89,
+   lead:'A flat axial slice at disc level with a magnetic swap disc. Healthy on one side, herniated on the other.',
+   polys:'38,000', size:'130 × 102 × 9 mm', thumb:'renders/tile.png', glb:'models/tile.json', stripe:null},
+  {id:'kneeTile', name:'Knee OA Consult Tile', cat:'Patient communication', tag:'Healthy and arthritic, side by side.', price:89,
+   lead:'Two knees in coronal section: full cartilage on the left; worn cartilage, narrowed joint and bone spurs on the right.',
+   polys:'41,000', size:'132 × 115 × 8 mm', thumb:'renders/kneeTile.png', glb:'models/kneeTile.json', stripe:null},
+  {id:'knee',     name:'Knee Osteoarthritis Model', cat:'Patient communication', tag:'Where the cushion wears thin.', price:199,
+   lead:'A standing knee with the inner compartment worn through and osteophytes forming. Ideal before injections or replacement talk.',
+   polys:'286,000', size:'90 × 90 × 160 mm', thumb:'renders/knee.png', glb:'models/knee.json', stripe:null},
+  {id:'shoulder', name:'Rotator Cuff Model', cat:'Patient communication', tag:'Show the tear, not just the pain.', price:199,
+   lead:'Humeral head, scapula and supraspinatus tendon with a full-thickness tear highlighted in red.',
+   polys:'264,000', size:'110 × 95 × 140 mm', thumb:'renders/shoulder.png', glb:'models/shoulder.json', stripe:null},
+  {id:'hip',      name:'Hip Osteoarthritis Model', cat:'Patient communication', tag:'Before the replacement conversation.', price:199,
+   lead:'Femoral head and acetabulum with worn cartilage on the weight-bearing surface and early spurs.',
+   polys:'238,000', size:'110 × 100 × 150 mm', thumb:'renders/hip.png', glb:'models/hip.json', stripe:null},
+  {id:'kidney',   name:'Kidney Stone Pathway', cat:'Patient communication', tag:'Every place a stone can stop.', price:149,
+   lead:'Kidney, ureter and bladder with stones at the three common narrowing points.',
+   polys:'174,000', size:'80 × 60 × 170 mm', thumb:'renders/kidney.png', glb:'models/kidney.json', stripe:null},
+  {id:'heart',    name:'Coronary Heart Model', cat:'Education', tag:'Plaque you can point to.', price:229,
+   lead:'A stylised heart with the coronary arteries traced on the surface and a narrowing in the left anterior descending artery.',
+   polys:'356,000', size:'100 × 90 × 130 mm', thumb:'renders/heart.png', glb:'models/heart.json', stripe:null},
+  {id:'pelvis',   name:'Birth Pelvis & Fetal Head', cat:'Education', tag:'Engagement, made visible.', price:289,
+   lead:'A female pelvic ring with a fetal head positioned at engagement, for antenatal classes and midwifery teaching.',
+   polys:'322,000', size:'150 × 120 × 130 mm', thumb:'renders/pelvis.png', glb:'models/pelvis.json', stripe:null},
+  {id:'suture',   name:'Suture & Injection Pad Kit', cat:'Procedural', tag:'Cast your own practice skin.', price:129,
+   lead:'A reusable printed mould that casts layered silicone skin pads with a marked incision line.',
+   polys:'22,000', size:'140 × 100 × 25 mm', thumb:'renders/suture.png', glb:'models/suture.json', stripe:null},
+  {id:'inject',   name:'Knee Injection Trainer', cat:'Procedural', tag:'Find the joint line by feel.', price:449,
+   lead:'A translucent knee block over palpable bony landmarks, for practising intra-articular injection technique.',
+   polys:'198,000', size:'120 × 120 × 200 mm', thumb:'renders/inject.png', glb:'models/inject.json', stripe:null},
+  {id:'surgery',  name:'Spine Surgery Demo Set', cat:'Procedural', tag:'Screws, rods and the space between.', price:549,
+   lead:'A lumbar segment with pedicle screws and rods placed, for surgical planning talks and device demonstrations.',
+   polys:'498,000', size:'100 × 110 × 160 mm', thumb:'renders/surgery.png', glb:'models/surgery.json', stripe:null}
+];
+const SPECS = m => [
+  ['Category', m.cat],
+  ['File formats', 'GLB, glTF, STL, OBJ'],
+  ['Polygon count', m.polys],
+  ['Render resolution', '4K (3840 × 2160), turntable and stills'],
+  ['Printed size', m.size],
+  ['Finish', 'Matte PLA, sealed for alcohol wipes'],
+  ['Lead time', '5–10 business days']
+];
+
+/* =====================================================================
+   2. FORM ENDPOINTS: replace null with your form handler URL
+   (e.g. Formspree, a Netlify function or your own API). With null,
+   forms validate and show the success state but send nothing.
+   ===================================================================== */
+const ORDER_ENDPOINT = null;   // e.g. 'https://formspree.io/f/xxxxxxx'
+const CUSTOM_ENDPOINT = null;  // e.g. 'https://formspree.io/f/yyyyyyy'
+
+const $ = s => document.querySelector(s);
+const aud = n => '$' + n.toLocaleString('en-AU');
+const CATS = ['All', 'Patient communication', 'Education', 'Procedural'];
+let filter = 'All';
+const has3D = typeof THREE !== 'undefined';
+
+/* ---------- catalogue grid ---------- */
+const chips = $('#chips');
+chips.innerHTML = CATS.map(c => `<button class="chip" aria-pressed="${c === filter}" data-cat="${c}">${c}</button>`).join('');
+chips.addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  filter = b.dataset.cat;
+  chips.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  renderGrid();
+});
+const thumbs = {};
+MODELS.forEach(m => { if (m.thumb) thumbs[m.id] = m.thumb; });
+function renderGrid() {
+  const list = MODELS.filter(m => filter === 'All' || m.cat === filter);
+  $('#grid').innerHTML = list.map(m => `
+    <button class="card reveal" data-id="${m.id}" aria-label="${m.name}, ${aud(m.price)}. Open 3D view">
+      <div class="thumb studio"><span class="badge">${m.cat}</span>${thumbs[m.id] ? `<img src="${thumbs[m.id]}" alt="${m.name}" decoding="async">` : `<svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="5" rx="2" fill="#1D1D1F"/><rect x="8" y="9.5" width="8" height="5" rx="2" fill="#1F3A8A"/><rect x="8" y="17" width="8" height="5" rx="2" fill="#1D1D1F"/></svg>`}</div>
+      <div class="card-body">
+        <h3>${m.name}</h3>
+        <p class="tag" style="margin:0">${m.tag}</p>
+        <div class="card-foot"><span class="price">${aud(m.price)} <small>AUD</small></span><span class="more">View in 3D ›</span></div>
+      </div>
+    </button>`).join('');
+  observeReveals();
+}
+$('#grid').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openProduct(c.dataset.id); });
+
+/* ---------- reveal on scroll ---------- */
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold: .12}) : null;
+function observeReveals() { document.querySelectorAll('.reveal:not(.in)').forEach(el => io ? io.observe(el) : el.classList.add('in')); }
+
+/* =====================================================================
+   3. 3D: materials, lighting and procedural placeholder models.
+   Each builder returns a THREE.Group. Swap in real files through `glb`.
+   ===================================================================== */
+let MAT = {};
+function makeMaterials() {
+  const std = (color, rough = .55, metal = 0, extra = {}) => new THREE.MeshStandardMaterial({color, roughness: rough, metalness: metal, ...extra});
+  MAT = {
+    bone: std(0xE9DEC6, .55), disc: std(0xB9C8DA, .35), red: std(0xD9412F, .4), nerve: std(0xF2C230, .4),
+    base: std(0x1D1D1F, .32, .35), post: std(0x8E8E93, .3, .7), cart: std(0x3F8FD8, .3), skin: std(0xE7B49C, .6),
+    gel: std(0xF4D2C2, .25, 0, {transparent: true, opacity: .45}), metal: std(0xC7CBD1, .18, .95), muscle: std(0xB84A3E, .5),
+    plaque: std(0xF2D36B, .5), white: std(0xF5F5F7, .45), vessel: std(0xC0392B, .35)
+  };
+}
+const M = (geo, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; return m; };
+const cyl = (rt, rb, h, seg = 48) => new THREE.CylinderGeometry(rt, rb, h, seg);
+const sph = (r, s = 48) => new THREE.SphereGeometry(r, s, s / 2);
+const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+const tube = (pts, r, seg = 64) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))), seg, r, 16, false);
+function plinth(g, r = 1.6) { g.add(M(cyl(r, r * 1.04, .28, 96), MAT.base, 0, .14, 0)); return .28; }
+function vertebra(y, opts = {}) {
+  const g = new THREE.Group();
+  const body = M(cyl(.92, .92, .62, 64), MAT.bone, 0, y, 0); body.scale.z = .72; g.add(body);
+  [-1, 1].forEach(s => {
+    const ped = M(cyl(.16, .16, .55, 24), MAT.bone, s * .42, y + .08, -.72); ped.rotation.x = Math.PI / 2; g.add(ped);
+    const lam = M(box(.55, .22, .16), MAT.bone, s * .26, y, -1.02); lam.rotation.y = s * .55; g.add(lam);
+    const tp = M(cyl(.1, .12, .9, 20), MAT.bone, s * .86, y + .12, -.78); tp.rotation.z = Math.PI / 2; g.add(tp);
+    g.add(M(sph(.17, 24), MAT.bone, s * .5, y + .3, -.95));
+  });
+  const sp = M(box(.16, .42, .78), MAT.bone, 0, y - .08, -1.45); sp.rotation.x = -.35; g.add(sp);
+  if (opts.screws) [-1, 1].forEach(s => { const sc = M(cyl(.06, .05, 1.3, 16), MAT.metal, s * .42, y + .08, -.5); sc.rotation.x = Math.PI / 2; sc.rotation.z = s * -.18; g.add(sc); g.add(M(sph(.12, 20), MAT.metal, s * .45, y + .08, -1.18)); });
+  return g;
+}
+function spineStack(g, base, opts = {}) {
+  const ys = [base + .55, base + 1.42, base + 2.29];
+  ys.forEach(y => g.add(vertebra(y, opts)));
+  [0, 1].forEach(i => { const d = M(cyl(.95, .95, .25, 64), MAT.disc, 0, ys[i] + .435, 0); d.scale.z = .74; g.add(d); });
+  g.add(M(cyl(.3, .3, 2.8, 32), MAT.nerve, 0, base + 1.42, -.78));
+  [0, 1, 2].forEach(i => [-1, 1].forEach(s => g.add(M(tube([[s * .25, ys[i] + .2, -.78], [s * .75, ys[i] - .05, -.65], [s * 1.25, ys[i] - .35, -.4]], .07), MAT.nerve))));
+  g.add(M(cyl(.12, .12, .5, 16), MAT.post, 0, base + .15, 0));
+  return ys;
+}
+const BUILD = {
+  lumbar(g) { const b = plinth(g); const ys = spineStack(g, b + .25); const h = M(sph(.24, 32), MAT.red, .45, ys[0] + .43, -.62); h.scale.set(1.2, .7, 1); g.add(h); },
+  surgery(g) { const b = plinth(g); spineStack(g, b + .25, {screws: true}); [-1, 1].forEach(s => g.add(M(cyl(.05, .05, 2.0, 16), MAT.metal, s * .46, b + 1.7, -1.18))); },
+  tile(g) {
+    g.add(M(box(3.4, .12, 2.7), MAT.white, 0, .06, 0));
+    const ring = new THREE.Shape(); ring.absellipse(0, 0, 1.1, .78, 0, Math.PI * 2);
+    const hole = new THREE.Path(); hole.absellipse(0, 0, .62, .42, 0, Math.PI * 2, true); ring.holes.push(hole);
+    const ex = (shape, d, mat, x, z) => { const m = M(new THREE.ExtrudeGeometry(shape, {depth: d, bevelEnabled: true, bevelSize: .03, bevelThickness: .03, bevelSegments: 2, curveSegments: 48}), mat, x, .12, z); m.rotation.x = -Math.PI / 2; return m; };
+    g.add(ex(ring, .22, MAT.disc, 0, -.35));
+    const nuc = new THREE.Shape(); nuc.absellipse(0, 0, .58, .38, 0, Math.PI * 2); g.add(ex(nuc, .26, MAT.red, 0, -.35));
+    g.add(M(sph(.2, 24), MAT.red, -.45, .3, .45));
+    g.add(M(cyl(.32, .32, .3, 32), MAT.nerve, 0, .27, .75)); [-1, 1].forEach(s => g.add(M(cyl(.12, .12, .3, 20), MAT.nerve, s * .55, .27, .62)));
+    const arch = new THREE.Shape(); arch.absarc(0, 0, .78, Math.PI * 1.05, Math.PI * 1.95, false); arch.absarc(0, 0, .48, Math.PI * 1.95, Math.PI * 1.05, true);
+    g.add(ex(arch, .28, MAT.bone, 0, .55)); g.add(M(box(.2, .28, .32), MAT.bone, 0, .26, 1.18));
+  },
+  kneeTile(g) {
+    g.add(M(box(3.6, .12, 3.0), MAT.white, 0, .06, 0));
+    [-1, 1].forEach(s => {
+      const x = s * .9, oa = s > 0;
+      g.add(M(box(.5, .26, 1.1), MAT.bone, x, .25, -.75));
+      [-1, 1].forEach(k => g.add(M(cyl(.3, .3, .26, 40), MAT.bone, x + k * .27, .25, -.05 - (oa && k < 0 ? .08 : 0))));
+      g.add(M(box(1.2, .26, .35), MAT.bone, x, .25, .55)); g.add(M(box(.55, .26, .95), MAT.bone, x, .25, 1.1));
+      g.add(M(box(oa ? .45 : 1.1, .3, oa ? .05 : .1), MAT.cart, x + (oa ? .28 : 0), .27, .33));
+      if (oa) g.add(M(sph(.09, 16), MAT.bone, x - .64, .3, .42));
+    });
+  },
+  knee(g) {
+    const b = plinth(g, 1.3);
+    g.add(M(cyl(.38, .42, 1.6, 40), MAT.bone, 0, b + 1.0, 0));
+    g.add(M(box(1.3, .35, .9), MAT.bone, 0, b + 1.95, 0));
+    g.add(M(cyl(.5, .45, .25, 48), MAT.cart, 0, b + 2.2, 0));
+    [-1, 1].forEach(s => g.add(M(sph(.45, 40), MAT.bone, s * .34, b + 2.72, 0)));
+    g.add(M(cyl(.42, .36, 1.5, 40), MAT.bone, 0, b + 3.75, 0));
+    const p = M(sph(.3, 32), MAT.bone, 0, b + 2.7, .55); p.scale.set(1, 1.2, .5); g.add(p);
+    g.add(M(sph(.13, 20), MAT.bone, -.68, b + 2.28, .1)); g.add(M(sph(.1, 20), MAT.red, -.2, b + 2.33, .1));
+  },
+  shoulder(g) {
+    const b = plinth(g, 1.3);
+    g.add(M(cyl(.08, .08, 1.0, 16), MAT.post, 0, b + .5, 0));
+    const sc = new THREE.Shape(); sc.moveTo(-.2, 1.2); sc.lineTo(1.2, 1.0); sc.lineTo(.2, -1.4); sc.closePath();
+    const scap = M(new THREE.ExtrudeGeometry(sc, {depth: .12, bevelEnabled: true, bevelSize: .05, bevelThickness: .04}), MAT.bone, -.9, b + 2.2, -.45); g.add(scap);
+    g.add(M(sph(.55, 48), MAT.bone, .35, b + 2.55, 0));
+    const hum = M(cyl(.22, .19, 1.9, 32), MAT.bone, .45, b + 1.55, 0); hum.rotation.z = .08; g.add(hum);
+    g.add(M(tube([[-.7, b + 3.0, -.3], [-.1, b + 3.2, -.1], [.45, b + 3.05, .1], [.75, b + 2.75, .15]], .13), MAT.muscle));
+    g.add(M(sph(.17, 24), MAT.red, .2, b + 3.17, 0));
+  },
+  hip(g) {
+    const b = plinth(g, 1.4);
+    const ring = M(new THREE.TorusGeometry(.95, .3, 24, 64, Math.PI * 1.25), MAT.bone, -.35, b + 2.8, 0); ring.rotation.z = Math.PI * 1.1; g.add(ring);
+    g.add(M(sph(.5, 48), MAT.bone, .35, b + 2.35, 0));
+    const cap = M(new THREE.SphereGeometry(.53, 48, 24, 0, Math.PI * 2, 0, Math.PI * .35), MAT.cart, .35, b + 2.35, 0); cap.rotation.z = -.6; g.add(cap);
+    const neck = M(cyl(.22, .26, .9, 32), MAT.bone, .72, b + 1.9, 0); neck.rotation.z = .85; g.add(neck);
+    g.add(M(cyl(.28, .24, 1.8, 32), MAT.bone, 1.05, b + .95, 0));
+    g.add(M(sph(.12, 20), MAT.bone, -.15, b + 2.0, .2));
+  },
+  kidney(g) {
+    const b = plinth(g, 1.2);
+    const k = M(sph(.62, 48), MAT.muscle, -.35, b + 3.1, 0); k.scale.set(.7, 1.15, .55); g.add(k);
+    g.add(M(tube([[-.05, b + 3.0, 0], [.3, b + 2.3, .05], [.15, b + 1.5, 0], [0, b + .95, 0]], .07), MAT.disc));
+    const bl = M(sph(.5, 40), MAT.disc, 0, b + .6, 0); bl.scale.y = .75; g.add(bl);
+    [[-.1, b + 2.95, .12], [.3, b + 2.25, .1], [.06, b + 1.05, .05]].forEach(p => g.add(M(new THREE.IcosahedronGeometry(.11, 0), MAT.red, ...p)));
+  },
+  heart(g) {
+    const b = plinth(g, 1.2);
+    g.add(M(cyl(.08, .08, .5, 16), MAT.post, 0, b + .25, 0));
+    const lv = M(sph(.85, 64), MAT.muscle, .12, b + 1.65, 0); lv.scale.set(.9, 1.15, .85); lv.rotation.z = -.35; g.add(lv);
+    const rv = M(sph(.65, 48), MAT.muscle, -.45, b + 1.9, .2); rv.scale.set(.9, 1.05, .8); g.add(rv);
+    g.add(M(tube([[.1, b + 2.5, 0], [.15, b + 3.15, -.1], [-.35, b + 3.35, -.15], [-.7, b + 3.0, -.2]], .2), MAT.vessel));
+    g.add(M(tube([[-.05, b + 2.6, .55], [.1, b + 2.0, .78], [.25, b + 1.3, .62], [.35, b + .9, .3]], .06), MAT.vessel));
+    g.add(M(tube([[-.3, b + 2.55, .45], [-.78, b + 2.0, .55], [-.82, b + 1.4, .35]], .055), MAT.vessel));
+    g.add(M(sph(.1, 20), MAT.plaque, .12, b + 1.9, .79));
+  },
+  pelvis(g) {
+    const b = plinth(g, 1.6);
+    g.add(M(cyl(.12, .12, .8, 16), MAT.post, 0, b + .4, 0));
+    const ring = M(new THREE.TorusGeometry(1.0, .26, 28, 80), MAT.bone, 0, b + 1.9, 0); ring.rotation.x = Math.PI / 2.6; ring.scale.set(1.25, 1, 1); g.add(ring);
+    [-1, 1].forEach(s => { const w = M(sph(.75, 40), MAT.bone, s * 1.25, b + 2.45, -.25); w.scale.set(.5, .8, .2); w.rotation.z = s * .5; g.add(w); });
+    const head = M(sph(.62, 48), MAT.skin, 0, b + 2.15, .05); head.scale.set(.85, 1, .95); g.add(head);
+  },
+  suture(g) {
+    g.add(M(box(3.2, .5, 2.2), MAT.white, 0, .25, 0));
+    g.add(M(box(2.7, .12, 1.7), MAT.skin, 0, .52, 0));
+    g.add(M(box(1.8, .02, .04), MAT.muscle, 0, .59, 0));
+    [-.6, -.2, .2, .6].forEach(x => { const s = M(new THREE.TorusGeometry(.12, .015, 8, 24, Math.PI), MAT.post, x, .6, 0); s.rotation.y = Math.PI / 2; g.add(s); });
+  },
+  inject(g) {
+    const b = plinth(g, 1.4);
+    g.add(M(cyl(.3, .34, 1.5, 32), MAT.bone, 0, b + 1.0, 0)); g.add(M(cyl(.5, .45, .3, 40), MAT.bone, 0, b + 1.85, 0));
+    [-1, 1].forEach(s => g.add(M(sph(.38, 32), MAT.bone, s * .26, b + 2.3, 0)));
+    g.add(M(cyl(.32, .28, 1.3, 32), MAT.bone, 0, b + 3.1, 0));
+    g.add(M(cyl(.95, .95, 3.4, 48), MAT.gel, 0, b + 2.0, 0));
+    const n = M(cyl(.02, .02, 1.4, 12), MAT.metal, .95, b + 2.15, .55); n.rotation.z = Math.PI / 2.4; n.rotation.y = -.5; g.add(n);
+    g.add(M(cyl(.08, .08, .5, 16), MAT.white, 1.55, b + 2.38, .85));
+  }
+};
+function fit(obj, size = 3.2) {
+  const bb = new THREE.Box3().setFromObject(obj), s = bb.getSize(new THREE.Vector3()), c = bb.getCenter(new THREE.Vector3());
+  const k = size / Math.max(s.x, s.y, s.z);
+  obj.scale.multiplyScalar(k); obj.position.sub(c.multiplyScalar(k)); obj.position.y += s.y * k / 2;
+  obj.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } });
+  return obj;
+}
+/* Soft contact shadow: a blurred ellipse just above the floor, sized to the model's footprint */
+let shadowTex = null;
+function contactShadow(obj) {
+  if (!shadowTex) {
+    const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+    const gr = x.createRadialGradient(128, 128, 0, 128, 128, 128);
+    gr.addColorStop(0, 'rgba(0,0,0,0.42)'); gr.addColorStop(.45, 'rgba(0,0,0,0.18)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = gr; x.fillRect(0, 0, 256, 256); shadowTex = new THREE.CanvasTexture(c);
+  }
+  const bb = new THREE.Box3().setFromObject(obj), s = bb.getSize(new THREE.Vector3()), c = bb.getCenter(new THREE.Vector3());
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({map: shadowTex, transparent: true, depthWrite: false}));
+  m.rotation.x = -Math.PI / 2; m.position.set(c.x, .003, c.z); m.scale.set(s.x * 1.35 + .4, s.z * 1.35 + .4, 1); m.renderOrder = -1;
+  return m;
+}
+function grounded(obj) { const g = new THREE.Group(); g.add(obj); g.add(contactShadow(obj)); return g; }
+function buildModel(id) { const g = new THREE.Group(); (BUILD[id] || BUILD.lumbar)(g); const out = grounded(fit(g)); out.userData.grounded = true; return out; }
+function makeStage(w, h, opts = {}) {
+  const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: !!opts.snapshot});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setSize(w, h, false);
+  renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.85;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene();
+  // soft studio lighting: strong ambient fill, gentle key, cool rim, low front fill
+  scene.add(new THREE.AmbientLight(0xFFFFFF, .22));
+  scene.add(new THREE.HemisphereLight(0xFFFFFF, 0xDADAE0, .55));
+  const key = new THREE.DirectionalLight(0xFFFFFF, .85); key.position.set(-4, 8, 5); key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 10; key.shadow.bias = -.0006; key.shadow.normalBias = .03;
+  Object.assign(key.shadow.camera, {left: -4, right: 4, top: 4, bottom: -4, near: .5, far: 20}); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xDCE6FF, .4); rim.position.set(5, 3, -5); scene.add(rim);
+  const fill = new THREE.DirectionalLight(0xFFFFFF, .3); fill.position.set(3, 1.5, 6); scene.add(fill);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({opacity: .07}));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+  const camera = new THREE.PerspectiveCamera(30, w / h, .1, 100); camera.position.set(4.6, 3.4, 6.2);
+  return {renderer, scene, camera};
+}
+
+/* ---------- card thumbnails: render each placeholder once ---------- */
+function renderThumbs() {
+  const st = makeStage(800, 600, {snapshot: true}); st.renderer.setPixelRatio(1); st.renderer.setClearColor(0x000000, 0);
+  MODELS.forEach(m => {
+    if (m.thumb) { thumbs[m.id] = m.thumb; return; }       // optional: set m.thumb to your own render (jpg/png)
+    const obj = buildModel(m.id); st.scene.add(obj);
+    st.camera.position.set(4.4, 3.0, 6.0); st.camera.lookAt(0, 1.45, 0); st.renderer.render(st.scene, st.camera);
+    thumbs[m.id] = st.renderer.domElement.toDataURL('image/png');  // PNG keeps transparency over the studio gradient st.scene.remove(obj);
+  });
+  st.renderer.dispose(); st.renderer.forceContextLoss && st.renderer.forceContextLoss();
+}
+
+/* ---------- hero: live rotating spine ---------- */
+function startHero() {
+  const host = $('#heroStage');
+  const st = makeStage(Math.max(host.clientWidth, 1), Math.max(host.clientHeight, 1)); host.appendChild(st.renderer.domElement);
+  const spin = new THREE.Group(); st.scene.add(spin); st.camera.position.set(0, 2.6, 8.8); st.camera.lookAt(0, 1.55, 0);
+  const obj = spin; st.renderer.domElement.style.opacity = 0; st.renderer.domElement.style.transition = 'opacity .6s';
+  getModel(MODELS[0], m3 => { spin.add(m3); st.renderer.domElement.style.opacity = 1; const im = $('#heroImg'); if (im) im.style.opacity = 0; });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const resize = () => { const w = host.clientWidth, h = host.clientHeight; st.renderer.setSize(w, h, false); st.camera.aspect = w / h; st.camera.updateProjectionMatrix(); };
+  const heroRO = new ResizeObserver(resize); heroRO.observe(host);
+  let visible = true; new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(host);
+  (function loop(t) { requestAnimationFrame(loop); if (!visible) return; obj.rotation.y = reduce ? -.6 : t * .00025; st.renderer.render(st.scene, st.camera); })(0);
+}
+
+/* ---------- product modal viewport ---------- */
+let vp = null, current = null, spin = true;
+function ensureViewport() {
+  if (vp) return vp;
+  const host = $('#viewport'); const st = makeStage(Math.max(host.clientWidth, 1), Math.max(host.clientHeight, 1));
+  host.insertBefore(st.renderer.domElement, host.firstChild);
+  const controls = new THREE.OrbitControls(st.camera, st.renderer.domElement);
+  Object.assign(controls, {enableDamping: true, dampingFactor: .08, minDistance: 3.5, maxDistance: 14, enablePan: false});
+  controls.target.set(0, 1.5, 0);
+  const resize = () => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; st.renderer.setSize(w, h, false); st.camera.aspect = w / h; st.camera.updateProjectionMatrix(); };
+  const vpRO = new ResizeObserver(resize); vpRO.observe(host);
+  vp = {...st, controls, holder: new THREE.Group(), resize};
+  vp.scene.add(vp.holder);
+  (function loop() { requestAnimationFrame(loop); if (!$('#productModal').classList.contains('open')) return; if (spin) vp.holder.rotation.y += .004; controls.update(); vp.renderer.render(vp.scene, vp.camera); })();
+  return vp;
+}
+function resetView() { if (!vp) return; vp.camera.position.set(4.6, 3.4, 6.2); vp.controls.target.set(0, 1.5, 0); vp.holder.rotation.y = 0; vp.controls.update(); }
+/* ---- PLUG IN REAL FILES HERE: set `glb` in MODELS to a .glb/.gltf path ----
+   Loaded models are cached, turned to face the viewer, scaled to fit and given a contact shadow. */
+const glbCache = new Map();
+function getModel(m, cb) {
+  const wrap = src => { const g = new THREE.Group(); const inner = src.clone(true); inner.rotation.y = Math.PI; g.add(inner); const out = grounded(fit(g)); out.userData.grounded = true; return out; };
+  if (!m.glb || !THREE.GLTFLoader) { cb(buildModel(m.id)); return; }
+  if (glbCache.has(m.glb)) { cb(wrap(glbCache.get(m.glb))); return; }
+  const ok = gltf => {
+    gltf.scene.traverse(o => { if (o.isMesh && o.material) { o.material.roughness = .55; o.material.metalness = 0; } });
+    glbCache.set(m.glb, gltf.scene); cb(wrap(gltf.scene));
+  };
+  const fail = () => cb(buildModel(m.id));   // falls back to the placeholder if the file is missing
+  const loader = new THREE.GLTFLoader();
+  if (/\.json$/i.test(m.glb)) {
+    // This preview host can't serve .glb, so each model is a .glb wrapped as base64 in JSON.
+    // On your own hosting, point `glb` straight at the .glb files (in the models/ folder of the download).
+    fetch(m.glb).then(r => r.json()).then(j => {
+      const bin = atob(j.data), buf = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+      loader.parse(buf.buffer, '', ok, fail);
+    }).catch(fail);
+  } else { loader.load(m.glb, ok, undefined, fail); }
+}
+let loadToken = 0;
+function loadInto(m) {
+  const v = ensureViewport(); v.holder.clear(); $('#vpLoading').style.display = 'grid'; resetView();
+  const token = ++loadToken;
+  getModel(m, obj => { if (token !== loadToken) return; v.holder.add(obj); $('#vpLoading').style.display = 'none'; });
+}
+
+/* ---------- modals ---------- */
+let lastFocus = null;
+function openModal(el) { lastFocus = document.activeElement; el.classList.add('open'); document.body.style.overflow = 'hidden'; setTimeout(() => (el.querySelector('[autofocus]') || el.querySelector('.close')).focus(), 30); }
+function closeModal(el) { el.classList.remove('open'); document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+document.querySelectorAll('.modal').forEach(mo => {
+  mo.addEventListener('click', e => { if (e.target === mo || e.target.closest('[data-close]')) closeModal(mo); });
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal.open').forEach(closeModal); });
+
+function showDetail(on) { $('#detailView').hidden = !on; $('#orderForm').hidden = on; }
+function openProduct(id) {
+  const m = MODELS.find(x => x.id === id); if (!m) return; current = m;
+  $('#pmCat').textContent = m.cat; $('#pmTitle').textContent = m.name; $('#pmLead').textContent = m.lead;
+  $('#pmPrice').textContent = aud(m.price) + ' AUD';
+  $('#pmSpecs').innerHTML = SPECS(m).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  const stripe = $('#pmStripe'); if (m.stripe) { stripe.href = m.stripe; stripe.hidden = false; } else { stripe.hidden = true; }
+  const f = $('#orderForm'); f.classList.remove('sent'); f.reset(); $('#ofErr').textContent = '';
+  showDetail(true); openModal($('#productModal'));
+  if (has3D) { requestAnimationFrame(() => { ensureViewport().resize(); loadInto(m); }); }
+  else { $('#vpLoading').innerHTML = `<img src="${m.thumb}" alt="${m.name}" style="width:100%;height:100%;object-fit:contain">`; }
+}
+$('#pmBuy').addEventListener('click', () => {
+  $('#ofSub').textContent = `${current.name}, ${aud(current.price)} AUD each. We'll confirm stock, delivery and invoice details by email.`;
+  $('#orderForm').elements.model.value = current.name; showDetail(false); $('#orderForm').querySelector('input').focus();
+});
+$('#ofBack').addEventListener('click', () => showDetail(true));
+$('#vpSpin').addEventListener('click', e => { spin = !spin; e.currentTarget.setAttribute('aria-pressed', String(spin)); });
+$('#vpReset').addEventListener('click', resetView);
+document.querySelectorAll('[data-open-custom]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); const f = $('#customForm'); f.classList.remove('sent'); $('#cfErr').textContent = ''; openModal($('#customModal')); }));
+
+/* ---------- form handling ---------- */
+async function submitForm(form, endpoint, errEl) {
+  errEl.textContent = '';
+  const bad = [...form.querySelectorAll('[required]')].find(i => !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)));
+  if (bad) { errEl.textContent = 'Please complete the highlighted field.'; bad.focus(); return; }
+  if (endpoint) {
+    try { const r = await fetch(endpoint, {method: 'POST', body: new FormData(form), headers: {Accept: 'application/json'}}); if (!r.ok) throw new Error(r.status); }
+    catch (err) { errEl.textContent = 'Something went wrong sending your request. Please try again.'; return; }
+  }
+  form.classList.add('sent');
+}
+$('#orderForm').addEventListener('submit', e => { e.preventDefault(); submitForm(e.target, ORDER_ENDPOINT, $('#ofErr')); });
+$('#customForm').addEventListener('submit', e => { e.preventDefault(); submitForm(e.target, CUSTOM_ENDPOINT, $('#cfErr')); });
+
+/* ---------- boot ---------- */
+renderGrid();
+if (has3D) {
+  makeMaterials();
+  if (MODELS.some(m => !m.thumb)) { try { renderThumbs(); renderGrid(); } catch (err) { console.warn('Thumbnail render failed', err); } }
+  try { startHero(); } catch (err) { console.warn('Hero render failed', err); }
+} else {
+  /* Three.js unavailable: the static hero render stays in place */
+}
+}
+</script>
+</body>
+</html>
